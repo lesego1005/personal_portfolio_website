@@ -2,10 +2,6 @@
 
 A modern, responsive personal portfolio website showcasing my journey as a Data Scientist and Analytics Professional. Built with React and featuring a clean, minimalist design with dark mode support.
 
-![Portfolio Preview](preview.png)
-
-![Portfolio Preview](preview1.png)
-
 ## Table of Contents
 
 - [Overview](#overview)
