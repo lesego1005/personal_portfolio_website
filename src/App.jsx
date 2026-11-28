@@ -383,7 +383,7 @@ const navLinks = [
 ];
 
 const lanes = [
-  { icon: <ClipboardList size={18} />, title: 'Business Analysis & Product', desc: 'Requirements sessions, BPMN As-Is / To-Be, user stories with real acceptance criteria, UAT. Product Owner on live Brilliware workstreams.' },
+  { icon: <ClipboardList size={18} />, title: 'Business Analysis & Product', desc: 'Requirements sessions, BPMN As-Is / To-Be, user stories with real acceptance criteria, UAT. Product Owner on live client workstreams.' },
   { icon: <BarChart3 size={18} />, title: 'Data & BI', desc: 'Power BI on Microsoft Fabric, embedded analytics with row-level security, DAX, SQL Server and mirroring.' },
   { icon: <GitBranch size={18} />, title: 'Data Engineering', desc: 'ETL / ELT with Airflow and Kafka, data migration, profiling, validation and lineage. SCD Type 2 when history matters.' },
   { icon: <Brain size={18} />, title: 'Power Platform & AI', desc: 'Power Apps, Power Pages, Power Automate on Dataverse. On the side, RAG chatbots on LangChain, OpenAI and Pinecone.' },
@@ -402,32 +402,32 @@ const projects = [
       'KPI dashboard: adoption, resolution rate, response time, answer quality',
     ],
     stack: ['Python', 'FastAPI', 'LangChain', 'OpenAI', 'Pinecone', 'Streamlit', 'SQLite', 'Docker'],
-    link: null, soon: true, // repo isn't public yet. When it is, add link + linkLabel back.
+    link: null, // repo isn't public yet. When it is, add link + linkLabel back.
   },
   {
     cat: 'Data & BI', title: 'GDoH Asset Management Migration',
     desc: 'Migrated a large Gauteng Department of Health asset register into eFacility, with transformation and validation rules, reconciliation and Fabric reporting.',
-    stack: ['SQL Server', 'SSMS', 'Fabric', 'Power BI'], link: null, client: 'Brilliware',
+    stack: ['SQL Server', 'SSMS', 'Fabric', 'Power BI'], link: null, client: 'Client work',
   },
   {
     cat: 'Data & BI', title: 'Power BI Fabric Embedded Analytics',
     desc: 'Power BI reports embedded in a client-facing portal through the Embed API, with dynamic row-level security and custom theming.',
-    stack: ['Fabric', 'Power BI', 'Embed API', 'RLS'], link: null, client: 'Brilliware',
+    stack: ['Fabric', 'Power BI', 'Embed API', 'RLS'], link: null, client: 'Client work',
   },
   {
     cat: 'Power Platform', title: 'Fleet Management Solution',
-    desc: 'Demo built for Microsoft. Drivers log incidents from a mobile app and admins see it instantly in Power Apps, users in Power Pages, all on Dataverse.',
-    stack: ['Power Apps', 'Power Pages', 'Dataverse', 'React Native'], link: null, client: 'Built for Microsoft',
+    desc: 'Demo built for Client. Drivers log incidents from a mobile app and admins see it instantly in Power Apps, users in Power Pages, all on Dataverse.',
+    stack: ['Power Apps', 'Power Pages', 'Dataverse', 'React Native'], link: null, client: 'Client Work',
   },
   {
     cat: 'Power Platform', title: 'IT Ticketing System',
     desc: 'Users log tickets through a Power Pages portal, admins triage in Power Apps, Power Automate handles the routing.',
-    stack: ['Power Pages', 'Power Apps', 'Dataverse', 'Power Automate'], link: null, client: 'Brilliware',
+    stack: ['Power Pages', 'Power Apps', 'Dataverse', 'Power Automate'], link: null, client: 'Client work',
   },
   {
     cat: 'Power Platform', title: 'IT Asset Management App',
     desc: 'Canvas app for tracking IT assets, with PowerFX doing the data logic and validation.',
-    stack: ['Power Apps', 'PowerFX', 'Canvas'], link: null, client: 'Brilliware',
+    stack: ['Power Apps', 'PowerFX', 'Canvas'], link: null, client: 'Client work',
   },
   {
     cat: 'Engineering', title: 'Eco-Commerce Pipeline & Warehouse',
@@ -620,9 +620,9 @@ export default function Portfolio() {
                        onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = PHOTO_FALLBACK; }} />
                 </div>
                 <div className="hero-panel-foot">
-                  <div className="now-label">Currently</div>
-                  <div className="now-role">Business & Data Analyst</div>
-                  <div className="now-where">Brilliware · Fabric, Power Platform, Dynamics 365</div>
+                  <div className="now-label">Focus</div>
+                  <div className="now-role">Data, BI & Power Platform</div>
+                  <div className="now-where">Fabric · Power Apps · SQL Server · AI</div>
                 </div>
               </div>
             </div>
@@ -647,9 +647,9 @@ export default function Portfolio() {
                 <h2 className="h2">Analyst brain,<br /><em>builder's hands</em></h2>
                 <div className="about-body">
                   <p>
-                    At <strong>Brilliware</strong> I deliver client work across Power BI and Microsoft Fabric, Power Apps,
-                    Power Pages and Dataverse, SQL Server data migration, WordPress and Dynamics 365. A lot of the time
-                    I'm also the <strong>Product Owner</strong> on the workstream, running the backlog and the sprints.
+                    I deliver client work across Power BI and Microsoft Fabric, Power Apps, Power Pages and Dataverse,
+                    SQL Server data migration, WordPress and Dynamics 365. A lot of the time I'm also
+                    the <strong>Product Owner</strong> on the workstream, running the backlog and the sprints.
                   </p>
                   <p>
                     Before that I came through the ExploreAI & ALX data science fellowship and a data engineering
@@ -711,7 +711,7 @@ export default function Portfolio() {
                     <div className="project-foot">
                       {p.link
                         ? <><span>{p.client || 'Personal build'}</span><span className="go">{p.linkLabel} <ArrowUpRight size={13} /></span></>
-                        : <><span>{p.client || 'Personal build'}</span><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>{p.soon ? 'Coming soon' : <><Lock size={11} /> {p.client ? 'Client work' : 'Ask me'}</>}</span></>}
+                        : <><span>{p.client || 'Personal build'}</span><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>{p.client ? <><Lock size={11} /> Private</> : null}</span></>}
                     </div>
                   </Tag>
                 );
