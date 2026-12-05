@@ -91,7 +91,8 @@ const styles = `
     font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: 0.02em;
     text-decoration: none; line-height: 1; display: flex; align-items: center; gap: 10px;
   }
-  .logo-scale { display: flex; height: 18px; width: 18px; border-radius: 50%; overflow: hidden; transform: rotate(-30deg); }
+  /* exposure step wedge, black to white, like the grey chart at the start of a shoot */
+  .logo-scale { display: flex; height: 18px; width: 18px; border-radius: 50%; overflow: hidden; transform: rotate(-30deg); box-shadow: 0 0 0 1.5px var(--ink); }
   .logo-scale span { flex: 1; }
   .nav-links { display: flex; gap: 1.75rem; margin-left: auto; }
   .nav-links a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink-2); padding: 4px 0; border-bottom: 2px solid transparent; }
@@ -521,6 +522,9 @@ const SCALE = [
   { to: 101, rgb: [217, 57, 46], label: 'Clipped' },
 ];
 
+// Six grey steps for the logo disc and the loading screen in index.html.
+const WEDGE = ['#1A1B1D', '#3D3E41', '#64666A', '#8F9194', '#BDBEBC', '#F2F2F0'];
+
 const PORTRAIT = '/Portrait.jpg';
 const EMAIL = 'rlesego6@gmail.com';
 const RUNTIME_S = 150; // the "length" of the page, for the nav timecode
@@ -847,8 +851,12 @@ export default function Portfolio() {
   // Lights: remember the choice, paint the body so overscroll matches.
   useEffect(() => {
     try { localStorage.setItem('lr-lights', lights); } catch { /* private mode, no big deal */ }
-    document.body.style.background = lights === 'off' ? '#232427' : '#E7E7E4';
+    const bg = lights === 'off' ? '#232427' : '#E7E7E4';
+    document.body.style.background = bg;
     document.body.style.margin = '0';
+    // keep index.html's pre-paint class and the mobile browser bar in sync
+    document.documentElement.classList.toggle('lights-off', lights === 'off');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
   }, [lights]);
 
   useEffect(() => {
@@ -952,7 +960,7 @@ export default function Portfolio() {
         <div className="wrap nav-inner">
           <a href="#top" className="logo" onClick={e => go(e, '#top')} aria-label="Lesego Radebe, back to top">
             <span className="logo-scale" aria-hidden="true">
-              {['--fc-purple', '--fc-blue', '--fc-green', '--fc-pink', '--fc-yellow', '--fc-red'].map(v => <span key={v} style={{ background: `var(${v})` }} />)}
+              {WEDGE.map(c => <span key={c} style={{ background: c }} />)}
             </span>
             Lesego
           </a>
