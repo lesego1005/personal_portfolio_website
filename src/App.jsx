@@ -126,10 +126,13 @@ const styles = `
     grid-area: name; font-family: var(--display); font-weight: 900; text-transform: uppercase;
     font-size: clamp(76px, 12.2vw, 196px); line-height: 0.84; letter-spacing: -0.005em;
   }
-  .hero-name .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+  /* The tight line-height lets the caps poke above the line box, and overflow: hidden
+     (needed for the rise-in) would shave them off. Pad the top so the clip box clears
+     the letters, then pull the line back up by the same amount so spacing doesn't change. */
+  .hero-name .line { display: block; overflow: hidden; padding: 0.14em 0 0.06em; margin-top: -0.14em; }
   .hero-name .line > span { display: block; animation: rise 0.9s var(--ease) both; }
   .hero-name .line:nth-child(2) > span { animation-delay: 0.08s; }
-  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes rise { from { transform: translateY(125%); } to { transform: none; } }
 
   .hero-copy { grid-area: copy; max-width: 34em; }
   .hero-lede { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; color: var(--ink); }
